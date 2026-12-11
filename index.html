@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<!-- 이 파일 하나가 페이지 전체입니다. 인터넷이나 다른 파일이 없어도 브라우저에서 열립니다. -->
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <!-- 휴대폰에서도 글자가 너무 작아지지 않게 화면 너비에 맞춥니다. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>이비 · 자기소개</title>
+
+  <!-- ========== CSS 시작: 화면의 모양(색, 글자, 여백) ========== -->
+  <style>
+    /* 라이트 모드 색. 변수(--이름)로 모아 두면 나중에 한곳만 고쳐도 됩니다. */
+    :root {
+      --bg: #f3efe6;
+      --card: #fffdf8;
+      --text: #1c1915;
+      --muted: #5e584e;
+      --line: #e3dbcf;
+      --accent: #0e6b52;
+      --chip: #e5f3ec;
+      --chip-text: #0b4d39;
+      --shadow: 0 16px 40px rgba(70, 48, 20, 0.08);
+    }
+
+    /* html에 data-theme="dark"가 붙으면 아래 색으로 바뀝니다. */
+    html[data-theme="dark"] {
+      --bg: #12171b;
+      --card: #1b2329;
+      --text: #f4f0e8;
+      --muted: #b7b0a4;
+      --line: #2d373e;
+      --accent: #8ed4b0;
+      --chip: #24352e;
+      --chip-text: #d3f0e1;
+      --shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* 가운데 정렬된 소개 카드 */
+    .page {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 48px 20px 64px;
+    }
+
+    .top {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 16px;
+    }
+
+    /* 다크/라이트 전환 버튼 */
+    .theme-btn {
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      padding: 36px 32px;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: var(--accent);
+      font-size: 0.85rem;
+      letter-spacing: 0.04em;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 2.4rem;
+      line-height: 1.2;
+    }
+
+    .intro {
+      margin: 0 0 28px;
+      font-size: 1.15rem;
+      color: var(--muted);
+    }
+
+    h2 {
+      margin: 28px 0 12px;
+      font-size: 1.1rem;
+    }
+
+    /* 관심 기술 3개를 가로로 늘어 놓는 목록 */
+    .techs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .techs li {
+      background: var(--chip);
+      color: var(--chip-text);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .techs strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 1.05rem;
+    }
+
+    .techs span {
+      display: block;
+      font-size: 0.9rem;
+    }
+
+    .project {
+      margin: 0;
+      padding-top: 4px;
+      border-top: 1px solid var(--line);
+    }
+
+    .project p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    /* 화면이 좁으면 기술을 세로로 쌓습니다. */
+    @media (max-width: 640px) {
+      .card {
+        padding: 28px 20px;
+      }
+
+      h1 {
+        font-size: 2rem;
+      }
+
+      .techs {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+  <!-- ========== CSS 끝 ========== -->
+</head>
+<body>
+  <!-- ========== HTML 시작: 화면에 보이는 내용 ========== -->
+  <main class="page">
+    <div class="top">
+      <!-- type="button"은 페이지를 새로고침하지 않는 일반 버튼입니다. -->
+      <button class="theme-btn" id="themeBtn" type="button">다크 모드</button>
+    </div>
+
+    <article class="card">
+      <!-- 섹션 1: 이름 -->
+      <p class="eyebrow">자기소개</p>
+      <h1>이비</h1>
+
+      <!-- 섹션 2: 한 줄 소개 -->
+      <p class="intro">클라우드 AX 아카데미에서 Rust와 Kubernetes를 배우며, AI까지 직접 만들어 보고 싶은 개발자입니다.</p>
+
+      <!-- 섹션 3: 관심 기술 3개 -->
+      <h2>관심 기술</h2>
+      <ul class="techs">
+        <li>
+          <strong>Rust</strong>
+          <span>빠르고, 메모리 실수를 컴파일 단계에서 잡아 주는 언어</span>
+        </li>
+        <li>
+          <strong>Kubernetes</strong>
+          <span>컨테이너로 만든 프로그램을 여러 서버에서 운영하는 도구</span>
+        </li>
+        <li>
+          <strong>AI</strong>
+          <span>데이터를 바탕으로 판단하고 글을 만드는 소프트웨어</span>
+        </li>
+      </ul>
+
+      <!-- 섹션 4: 이 과정에서 만들 프로젝트 -->
+      <h2>이 과정에서 만들 프로젝트</h2>
+      <div class="project">
+        <p>
+          Git 연습 저장소 hello-git 안에, 파일 하나로 동작하는 자기소개 페이지를 만듭니다.
+          이름·한 줄 소개·관심 기술·프로젝트 설명을 담고, 버튼으로 다크 모드와 라이트 모드를 바꿉니다.
+          이후에는 Rust로 작은 도구를 만들고 Kubernetes에 올려 보며, AI로 사용을 돕는 흐름까지 이어 갈 계획입니다.
+        </p>
+      </div>
+    </article>
+  </main>
+  <!-- ========== HTML 끝 ========== -->
+
+  <!-- ========== JavaScript 시작: 버튼을 눌렀을 때의 동작 ========== -->
+  <script>
+    // html 태그와 버튼을 찾아 둡니다. 이후 색과 글자를 바꿀 때 사용합니다.
+    var root = document.documentElement;
+    var themeBtn = document.getElementById("themeBtn");
+
+    // 다크 모드면 버튼 글자를 "라이트 모드"로, 아니면 "다크 모드"로 바꿉니다.
+    function updateButtonLabel() {
+      var isDark = root.getAttribute("data-theme") === "dark";
+      themeBtn.textContent = isDark ? "라이트 모드" : "다크 모드";
+    }
+
+    // 버튼을 누르면 현재 모드의 반대로 바꿉니다.
+    themeBtn.addEventListener("click", function () {
+      var isDark = root.getAttribute("data-theme") === "dark";
+      if (isDark) {
+        root.removeAttribute("data-theme");
+      } else {
+        root.setAttribute("data-theme", "dark");
+      }
+      updateButtonLabel();
+    });
+
+    updateButtonLabel();
+  </script>
+  <!-- ========== JavaScript 끝 ========== -->
+</body>
+</html>
